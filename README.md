@@ -84,6 +84,21 @@ or `../vendor-bin/nextcloud-ocp/vendor/nextcloud/ocp` if you have it in another 
     }
 ```
 
+Alternatively, point rector to the OCP package in your `rector.php`:
+
+``` php
+return RectorConfig::configure()
+	// …
+	->withAutoloadPaths([
+		__DIR__ . '/vendor-bin/nextcloud-ocp/vendor/nextcloud/ocp',
+	]);
+```
+
+Without either of them, rector cannot load the OCP classes, as `nextcloud/ocp` does not define any autoloading itself.
+Most rules do not fail in this case but silently treat all OCP types as unknown.
+For example, `NullToStrictStringFuncCallArgRector` from the PHP sets then adds `(string)` casts around OCP methods
+that already return `string`, which Psalm reports as `RedundantCast`, and rules that depend on OCP parent classes are skipped.
+
 Make sure that you also have nextcloud/coding-standard setup and to run the code style fixer after rector to fix styling.
 
 ### Importing class names
