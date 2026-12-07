@@ -17,9 +17,9 @@ return static function (RectorConfig $rectorConfig): void {
                 'OCP\IAppConfig',
                 'appConfig',
                 [
-                    'getAppValue' => 'getValue',
+                    'getAppValue' => 'getValueString',
                     'getAppKeys' => 'getKeys',
-                    'setAppValue' => 'setValue',
+                    'setAppValue' => 'setValueString',
                     'deleteAppValue' => 'deleteKey',
                     'deleteAppValues' => 'deleteApp',
                 ],

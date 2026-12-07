@@ -49,10 +49,10 @@ class SomeClass
 
     public function run(): void
     {
-        $this->appConfig2->getValue('myapp', 'mykey');
-        $this->appConfig2->getValue('myapp', 'mykey', 'default');
+        $this->appConfig2->getValueString('myapp', 'mykey');
+        $this->appConfig2->getValueString('myapp', 'mykey', 'default');
         $this->appConfig2->getKeys('myapp');
-        $this->appConfig2->setValue('myapp', 'mykey', 'value');
+        $this->appConfig2->setValueString('myapp', 'mykey', 'value');
         $this->appConfig2->deleteKey('myapp', 'mykey');
         $this->appConfig2->deleteApp('myapp');
     }
